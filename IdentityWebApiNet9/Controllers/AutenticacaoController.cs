@@ -24,5 +24,13 @@ namespace IdentityWebApiNet9.Controllers
 
             return Ok(result);
         }
+
+        [HttpPost("login")]
+        public async Task<IActionResult> Login(LoginDto loginDto)
+        {
+            var result = await _autenticacaoService.Login(loginDto);
+            if(!result.Status) return BadRequest(result);
+            return Ok(result);
+        }
     }
 }
